@@ -112,4 +112,18 @@
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) setOn("about");
     }, { passive: true });
   }
+
+  var promo = document.getElementById("promo");
+  if (promo) {
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window && !calm) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) promo.play().catch(function () {}); else promo.pause(); });
+      }, { threshold: 0.5 }).observe(promo);
+    }
+    promo.addEventListener("click", function () {
+      if (promo.paused) { promo.muted = false; promo.currentTime = 0; promo.play().catch(function () {}); return; }
+      promo.muted = !promo.muted;
+    });
+  }
 })();
