@@ -1,12 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hello, World</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brian Shef: tools I built for my own workflow</title>
+<meta name="description" content="Public projects for working with Claude Code: an installer, a mini Spotify player pane, and this site.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a0a0b'/%3E%3Crect x='4' y='7.25' width='8' height='1.5' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Hello, World</h1>
-  <p>This site is served by GitHub Pages.</p>
+<a class="skip" href="#projects">Skip to projects</a>
+<div class="shell">
+  <aside class="rail">
+    <a class="name" href="#top">Brian Shef</a>
+    <nav aria-label="Sections">
+      <a href="#projects" class="on" data-s="projects">Projects</a>
+      <a href="#teams" data-s="teams">Skill teams</a>
+      <a href="#about" data-s="about">About</a>
+      <a href="https://github.com/brianshef-ninjaone">GitHub</a>
+    </nav>
+  </aside>
+
+  <main id="top">
+    <header class="intro">
+      <h1>Tools I built for my own workflow.</h1>
+      <p>Public projects for working with Claude Code. Each one started as something I needed, and all of them are free to use.</p>
+    </header>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h" class="sr">Projects</h2>
+
+      <article class="entry">
+        <span class="kind">Installer</span>
+        <div class="body">
+          <h3>Awesome Boosted Claude</h3>
+          <p>One command sets up my Claude Code: plugins, skills, and MCP servers, all from a single manifest. Running it twice is safe. I've tested it on macOS, and CI checks Linux and Windows with a dry run.</p>
+          <div class="cmd">
+            <code id="cmd">curl -fsSL https://raw.githubusercontent.com/brianshef-ninjaone/awesome-boosted-claude/main/install.sh | bash</code>
+            <button type="button" id="copy" aria-label="Copy the macOS and Linux install command"><svg aria-hidden="true" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></svg><span id="copy-t" aria-live="polite">Copy</span></button>
+          </div>
+          <p class="note">macOS and Linux. The Windows command is in the README.</p>
+          <div class="links"><a class="go" href="https://github.com/brianshef-ninjaone/awesome-boosted-claude">Open on GitHub<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="go" href="#teams">Browse the skill teams<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
+      </article>
+
+
+      <article class="entry">
+        <span class="kind">Claude Code mod</span>
+        <div class="body">
+          <h3>Spotify Panel</h3>
+          <p>A mini Spotify player in a pane beside your Claude Code conversation, styled after Spotify's macOS miniplayer. It shows the cover art, track, and progress, and it controls playback.</p>
+          <div class="links"><a class="go" href="https://github.com/brianshef-ninjaone/spotify-panel">Open on GitHub<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <span class="kind">Website</span>
+        <div class="body">
+          <h3>This site</h3>
+          <p>Where these projects live. It's plain HTML, CSS, and a little JavaScript on GitHub Pages, with no build step.</p>
+          <div class="links"><a class="go" href="https://github.com/brianshef-ninjaone/brianshef-ninjaone.github.io">View source<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
+      </article>
+
+    </section>
+
+    <section id="teams" class="teams" aria-labelledby="teams-h">
+      <h2 id="teams-h">Skill teams</h2>
+      <p class="lede">Awesome Boosted Claude sorts its plugins into teams by the kind of work they help with. The list comes from the project's manifest.</p>
+      <div class="tabs" role="tablist" aria-label="Skill teams" id="tabs"></div>
+      <div id="panel" class="panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
+      <p class="note" id="src"></p>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <p>I build tools around how I work with Claude Code and publish them once they're ready for other people. All the code is public.</p>
+      <p><a class="go" href="https://github.com/brianshef-ninjaone">See everything on GitHub<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+    </section>
+  </main>
+</div>
+<script src="script.js"></script>
 </body>
 </html>

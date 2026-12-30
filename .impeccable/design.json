@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T00:00:00Z",
+  "title": "Design System: Brian Shef, tools I built for my own workflow",
+  "seededFrom": "seed:93d5bfef65059eed",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#0a0a0b",
+        "tonalRamp": [
+          "#0a0a0b",
+          "#101012",
+          "#18181b",
+          "#232327",
+          "#2f2f35",
+          "#6b6b73",
+          "#a1a1a9",
+          "#f4f4f5"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised",
+        "canonical": "#101012",
+        "tonalRamp": [
+          "#0a0a0b",
+          "#101012",
+          "#18181b",
+          "#232327",
+          "#2f2f35",
+          "#6b6b73",
+          "#a1a1a9",
+          "#f4f4f5"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#232327",
+        "tonalRamp": [
+          "#0a0a0b",
+          "#101012",
+          "#18181b",
+          "#232327",
+          "#2f2f35",
+          "#6b6b73",
+          "#a1a1a9",
+          "#f4f4f5"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#2f2f35",
+        "tonalRamp": [
+          "#0a0a0b",
+          "#101012",
+          "#18181b",
+          "#232327",
+          "#2f2f35",
+          "#6b6b73",
+          "#a1a1a9",
+          "#f4f4f5"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#f4f4f5",
+        "tonalRamp": [
+          "#0a0a0b",
+          "#101012",
+          "#18181b",
+          "#232327",
+          "#2f2f35",
+          "#6b6b73",
+          "#a1a1a9",
+          "#f4f4f5"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#a1a1a9",
+        "tonalRamp": [
+          "#0a0a0b",
+          "#101012",
+          "#18181b",
+          "#232327",
+          "#2f2f35",
+          "#6b6b73",
+          "#a1a1a9",
+          "#f4f4f5"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Dim",
+        "canonical": "#8a8a93",
+        "tonalRamp": [
+          "#0a0a0b",
+          "#101012",
+          "#18181b",
+          "#232327",
+          "#2f2f35",
+          "#6b6b73",
+          "#8a8a93",
+          "#f4f4f5"
+        ]
+      },
+      "signal-orange": {
+        "role": "primary",
+        "displayName": "Signal Orange",
+        "canonical": "#ff5a1f",
+        "tonalRamp": [
+          "#3a1304",
+          "#6b2208",
+          "#9c320d",
+          "#cc4414",
+          "#ff5a1f",
+          "#ff8450",
+          "#ffb08c",
+          "#ffe3d6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single page headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Entry titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The sentence under the headline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Entry and about paragraphs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, tabs, open links, kind labels."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "The install command, in Red Hat Mono."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Headline fade-up (0.8s, 10px) and open-link arrow nudge (0.25s, 4px). Gated by prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "color-transition",
+        "value": "0.2s",
+        "purpose": "Nav, tab, and button color changes. Disabled under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "collapse",
+        "value": "860px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Rail Nav",
+      "kind": "nav",
+      "refersTo": "rail-link",
+      "description": "Left rail links; the current section gets an orange dot.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-rail-a ds-on\" href=\"#\">Projects</a><a class=\"ds-rail-a\" href=\"#\">Skill teams</a><a class=\"ds-rail-a\" href=\"#\">About</a></nav>",
+      "css": ".ds-rail{display:flex;flex-direction:column;gap:2px;background:#0a0a0b;padding:16px;font-family:'Schibsted Grotesk',system-ui,sans-serif}.ds-rail-a{color:#a1a1a9;padding:7px 0;font-size:15px;text-decoration:none;transition:color .2s}.ds-rail-a:hover,.ds-rail-a.ds-on{color:#f4f4f5}.ds-rail-a.ds-on::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff5a1f;margin-right:10px;vertical-align:1px}.ds-rail-a:focus-visible{outline:2px solid #ff5a1f;outline-offset:3px;border-radius:2px}"
+    },
+    {
+      "name": "Entry",
+      "kind": "card",
+      "refersTo": "entry",
+      "description": "One change-log entry: kind label, title, paragraph, open link, divided by a top hairline.",
+      "html": "<article class=\"ds-entry\"><span class=\"ds-kind\">Claude Code mod</span><div><h3>Spotify Panel</h3><p>A mini Spotify player that lives in a pane beside your Claude Code conversation.</p><a class=\"ds-go\" href=\"#\">Open on GitHub<svg aria-hidden=\"true\" viewBox=\"0 0 16 16\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></a></div></article>",
+      "css": ".ds-entry{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:30px 0;border-top:1px solid #232327;background:#0a0a0b;font-family:'Schibsted Grotesk',system-ui,sans-serif}.ds-kind{font-size:14px;color:#8a8a93;padding-top:8px}.ds-entry h3{margin:0 0 12px;font-size:28px;line-height:1.2;letter-spacing:-.02em;font-weight:600;color:#f4f4f5}.ds-entry p{margin:0;color:#a1a1a9;font-size:17px;line-height:1.6;max-width:62ch}.ds-go{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:#ff5a1f;font-weight:500;font-size:15px;text-decoration:none}.ds-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.16,1,.3,1)}.ds-go:hover{text-decoration:underline;text-underline-offset:4px}.ds-go:hover svg{transform:translateX(4px)}.ds-go:focus-visible{outline:2px solid #ff5a1f;outline-offset:3px;border-radius:2px}"
+    },
+    {
+      "name": "Command Bar",
+      "kind": "input",
+      "refersTo": "command-bar",
+      "description": "Install command in mono with an inset copy button.",
+      "html": "<div class=\"ds-cmd\"><code>curl -fsSL https://example.com/install.sh | bash</code><button type=\"button\">Copy</button></div>",
+      "css": ".ds-cmd{display:flex;align-items:stretch;border:1px solid #2f2f35;border-radius:8px;background:#101012;max-width:720px}.ds-cmd code{flex:1;min-width:0;padding:13px 16px;font:400 13px/1.5 'Red Hat Mono',ui-monospace,monospace;color:#f4f4f5;word-break:break-all}.ds-cmd button{border:1px solid #2f2f35;background:transparent;color:#f4f4f5;font:500 14px 'Schibsted Grotesk',system-ui,sans-serif;padding:0 14px;margin:6px;cursor:pointer;border-radius:5px;transition:background .2s,color .2s}.ds-cmd button:hover{background:#ff5a1f;color:#0a0a0b}.ds-cmd button:focus-visible{outline:2px solid #ff5a1f;outline-offset:3px}"
+    },
+    {
+      "name": "Tab Pill",
+      "kind": "chip",
+      "refersTo": "tab",
+      "description": "Team selector; selected state fills orange.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\">Design</button><button class=\"ds-tab\" aria-selected=\"false\">Research</button></div>",
+      "css": ".ds-tabs{display:flex;gap:8px;background:#0a0a0b;padding:16px}.ds-tab{border:1px solid #2f2f35;background:transparent;color:#a1a1a9;font:500 14px 'Schibsted Grotesk',system-ui,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}.ds-tab:hover{color:#f4f4f5;border-color:#8a8a93}.ds-tab[aria-selected='true']{color:#0a0a0b;background:#ff5a1f;border-color:#ff5a1f}.ds-tab:focus-visible{outline:2px solid #ff5a1f;outline-offset:3px}"
+    },
+    {
+      "name": "Team Row",
+      "kind": "custom",
+      "refersTo": "tag-pill",
+      "description": "Hairline-divided row with name, description, and mono tag pill.",
+      "html": "<div class=\"ds-row\"><b>impeccable</b><span>Design critique and polish.</span><em>plugin</em></div>",
+      "css": ".ds-row{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) auto;gap:8px 24px;align-items:baseline;padding:16px 0;border-bottom:1px solid #232327;background:#0a0a0b;font-family:'Schibsted Grotesk',system-ui,sans-serif}.ds-row b{font-weight:500;color:#f4f4f5}.ds-row span{color:#a1a1a9;font-size:15px}.ds-row em{font:500 12px 'Red Hat Mono',ui-monospace,monospace;font-style:normal;color:#8a8a93;border:1px solid #2f2f35;padding:2px 8px;border-radius:999px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Change Log",
+    "overview": "The page is a change log. Each public project is one dated-feeling entry, and the owner's work reads like release notes from someone who ships. A slim left rail holds the name and navigation. The main column is a stack of entries divided by hairline rules, with the kind of thing (\"Installer\", \"Claude Code mod\", \"Website\") sitting in a quiet left column and the title, one honest paragraph, and orange open links on the right.\n\nThe mood is minimal, serious, and exact: near-black ground, thin lines, plain grotesk type, one orange accent. It refuses the portfolio template (a centered hero over a card grid) and any themed novelty world such as a subway map, engineering drawings, or segment displays; the owner rejected those as gimmicks that cost credibility with developer peers. There is no glow, no gradient, no purple, and no green.",
+    "keyCharacteristics": [
+      "Single dark theme (`color-scheme: dark`); no light mode exists.",
+      "Structure comes from 1px hairlines and whitespace, never from cards or shadows.",
+      "One accent, orange, used only for links, the active state, selection, and focus.",
+      "Sans for everything; mono only for the install command and tag pills.",
+      "Large tight headline, then calm 15 to 17px reading text."
+    ],
+    "rules": [
+      {
+        "name": "The One Orange Rule",
+        "body": "Orange appears only on things you can act on or that mark where you are: links, the current section, the selected tab, focus. It is never decoration and never a background wash.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Separation is a 1px line in Hairline or Hairline Strong. Do not substitute a card, a fill, or a shadow.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do separate content with 1px hairlines (#232327 for rules, #2f2f35 for controls) and generous whitespace.",
+      "Do keep orange (#ff5a1f) to links, the active state, selection, and focus, with Ground (#0a0a0b) text on any orange fill.",
+      "Do keep entries as ruled rows with a kind column; add a project by adding an entry, not by changing the layout.",
+      "Do keep Red Hat Mono to commands and tag pills, and everything else in Schibsted Grotesk.",
+      "Do keep every transition and animation behind the reduced-motion gate."
+    ],
+    "donts": [
+      "Don't introduce purple, neon green, glows, gradients, or box shadows.",
+      "Don't wrap entries in cards or build a tile grid or a centered hero.",
+      "Don't use a themed or novelty metaphor (subway map, drawings, segment displays); the owner rejected them as gimmicks.",
+      "Don't pad the page with invented metrics, testimonials, or placeholder projects.",
+      "Don't add a light theme or a second accent color without an explicit owner decision."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "cc3f7f5939f7c26586bf9d5b4c2294f45ac2512418b419f8e9ecbd3b44379388"
+  }
+}
