@@ -113,9 +113,8 @@
     }, { passive: true });
   }
 
-  var promo = document.getElementById("promo");
-  if (promo) {
-    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Array.prototype.forEach.call(document.querySelectorAll("video.clip"), function (promo) {
     if ("IntersectionObserver" in window && !calm) {
       new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) promo.play().catch(function () {}); else promo.pause(); });
@@ -125,5 +124,5 @@
       if (promo.paused) { promo.muted = false; promo.currentTime = 0; promo.play().catch(function () {}); return; }
       promo.muted = !promo.muted;
     });
-  }
+  });
 })();
